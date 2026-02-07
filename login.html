@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - OnePoint IMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            --color-primary: #1E40AF;
+            --color-primary-dark: #1E3A8A;
+            --color-primary-light: #3B82F6;
+            --color-secondary: #0F172A;
+            --color-accent: #10B981;
+            --color-error: #EF4444;
+            --color-warning: #F59E0B;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --color-background: #FFFFFF;
+            --color-background-alt: #F9FAFB;
+            --color-border: #E5E7EB;
+            --color-border-dark: #D1D5DB;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            margin: 0;
+            overflow: hidden;
+            background: #fff; /* left side stays white */
+        }
+
+        /* ============================================
+           CONTAINER & CARD
+           ============================================ */
+
+
+.auth-left,
+.auth-right {
+    width: 50%;
+     min-height: 100dvh;
+}
+
+/* LEFT: Login area */
+/* .auth-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: 2rem;
+    margin-top: 10px;
+} */
+
+.auth-left {
+    display: flex;
+    flex-direction: column;       /* stack items vertically */
+    align-items: center;          /* center horizontally */
+    justify-content: center;      /* center vertically */
+    background: #ffffff;
+    padding: 2rem;
+    min-height: 100vh;            /* ensures full viewport height */
+    margin: 0;                     /* remove top margin */
+    overflow-y: auto;             /* allow scrolling if needed */
+     /* hide scrollbar for different browsers */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE 10+ */
+}
+
+.auth-left::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+
+
+/* RIGHT: Blue gradient area */
+.auth-right {
+    width: 50%;
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+}
+.image-box {
+    height: 100%;
+    position: relative;
+    width: 100%;
+    max-width: 1020px;
+    margin-top: 15rem;
+    margin-right: -7rem;
+    overflow: hidden;
+    border-radius: 20px; /* optional curved edges */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    transform: translateX(40px);
+}
+
+/* Make the image fully cover the container */
+.image-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* keeps aspect ratio and fills box */
+    object-position: left;
+    display: block;
+}
+
+
+/* Animated background stays ONLY on the right */
+
+.auth-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(30, 64, 175, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.3) 0%, transparent 50%);
+    animation: float 20s infinite ease-in-out;
+}
+
+        .auth-container {
+        width: 100%;
+        max-width: 420px;
+        animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+        .auth-card {
+             width: 100%;
+             max-width: 460px;
+            background: white;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(10deg);
+        }
+
+        .auth-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: var(--color-text-light);
+            font-size: 0.9375rem;
+        }
+
+        /* ============================================
+           FORM ELEMENTS
+           ============================================ */
+        .form-group {
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-text);
+        }
+
+        .form-label .required {
+            color: var(--color-error);
+            margin-left: 2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            padding-left: 3rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--border-radius);
+            font-size: 0.9375rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: var(--color-background);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--color-error);
+        }
+
+        .form-input.error:focus {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .form-input.success {
+            border-color: var(--color-accent);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-light);
+            font-size: 1.25rem;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus + .input-icon {
+            color: var(--color-primary);
+        }
+
+        .form-input.error + .input-icon {
+            color: var(--color-error);
+        }
+
+        .form-input.success + .input-icon {
+            color: var(--color-accent);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .toggle-password:hover {
+            color: var(--color-primary);
+        }
+
+        .error-message {
+            display: none;
+            color: var(--color-error);
+            font-size: 0.8125rem;
+            margin-top: 0.5rem;
+            padding-left: 0.25rem;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .error-message.show {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .success-message {
+            display: none;
+            color: var(--color-accent);
+            font-size: 0.8125rem;
+            margin-top: 0.5rem;
+            padding-left: 0.25rem;
+        }
+
+        .success-message.show {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* ============================================
+           PASSWORD STRENGTH
+           ============================================ */
+        .password-strength {
+            margin-top: 0.75rem;
+            display: none;
+        }
+
+        .password-strength.show {
+            display: block;
+        }
+
+        .strength-label {
+            font-size: 0.8125rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .strength-text {
+            font-weight: 600;
+        }
+
+        .strength-text.weak { color: var(--color-error); }
+        .strength-text.medium { color: var(--color-warning); }
+        .strength-text.strong { color: var(--color-accent); }
+
+        .strength-bars {
+            display: flex;
+            gap: 0.375rem;
+            height: 4px;
+        }
+
+        .strength-bar {
+            flex: 1;
+            background: var(--color-border);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .strength-bar.active.weak { background: var(--color-error); }
+        .strength-bar.active.medium { background: var(--color-warning); }
+        .strength-bar.active.strong { background: var(--color-accent); }
+
+        /* ============================================
+           CHECKBOX & LINKS
+           ============================================ */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .checkbox-label {
+            color: var(--color-text);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .link:hover {
+            color: var(--color-primary-dark);
+        }
+
+        .link:hover::after {
+            width: 100%;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            background: var(--color-border-dark);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-loading .spinner {
+            display: block;
+        }
+
+        .btn-loading .btn-text {
+            opacity: 0;
+            position: absolute;
+        }
+
+        /* ============================================
+           DIVIDER
+           ============================================ */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .divider-text {
+            padding: 0 1rem;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           SOCIAL BUTTONS
+           ============================================ */
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-social {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-social:hover {
+            border-color: var(--color-border-dark);
+            background: var(--color-background-alt);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .social-icon {
+            font-size: 1.25rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+        }
+
+        .auth-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-footer a:hover {
+            color: var(--color-primary-dark);
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           ALERT
+           ============================================ */
+        .alert {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert.show {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--color-error);
+            color: var(--color-error);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .alert-icon {
+            font-size: 1.25rem;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+           /* ============================================
+   RESPONSIVE: hide right side on mobile
+   ============================================ */
+/* Hide right side from tablets and smaller, center the form */
+
+@media (max-width: 1200px) {
+    .image-box {
+        margin-top: 6rem;
+        margin-right: -3rem;
+        transform: none;
+        max-width: 800px;
+    }
+}
+
+
+@media (max-width: 1024px) {
+    .auth-right {
+        display: none;
+    }
+
+    .auth-left {
+        width: 100%;
+        padding: 2rem;
+        justify-content: center;   /* center vertically */
+        align-items: center;       /* center horizontally */
+    }
+
+     body {
+        overflow-y: auto;
+    }
+}
+
+/* Smaller tablets and phones */
+@media (max-width: 768px) {
+    .auth-left {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 2rem 1.5rem;
+         box-shadow: none
+    }
+
+    .auth-title {
+        font-size: 1.5rem;
+    }
+
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .form-options {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+       .logo {
+        font-size: 1.4rem;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+        <!-- LEFT SIDE -->
+    <div class="auth-left">
+        <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="onepoint-ims-animated.html" class="logo">
+                    <div class="logo-icon">1</div>
+                    <span>OnePoint IMS</span>
+                </a>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to your account to continue</p>
+            </div>
+
+            <!-- Alert Messages -->
+            <div class="alert alert-error" id="alertError">
+                <span class="alert-icon">⚠️</span>
+                <span id="errorText"></span>
+            </div>
+            <div class="alert alert-success" id="alertSuccess">
+                <span class="alert-icon">✓</span>
+                <span id="successText"></span>
+            </div>
+
+            <!-- Social Login -->
+            <div class="social-buttons">
+                <button type="button" class="btn-social" id="googleLogin">
+                    <span class="social-icon">G</span>
+                    <span>Google</span>
+                </button>
+
+                <button type="button" class="btn-social" id="facebooktLogin">
+                      <span class="social-icon">
+                    <!-- Facebook logo SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22.675 0h-21.35C.597 0 0 .592 0 1.326v21.348C0 23.408.597 24 1.325 24h11.495v-9.294H9.692V11.01h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.31h3.587l-.467 3.696h-3.12V24h6.116c.728 0 1.325-.592 1.325-1.326V1.326C24 .592 23.403 0 22.675 0z"/>
+                    </svg>
+                </span>
+                <span>Facebook</span>
+                </button>
+            </div>
+
+             
+
+            <div class="divider">
+                <span class="divider-text">Or continue with email</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        Email Address<span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="you@company.com"
+                            required
+                            autocomplete="email"
+                        >
+                        <span class="input-icon">📧</span>
+                    </div>
+                    <div class="error-message" id="emailError">
+                        <span>⚠</span>
+                        <span class="error-text"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        Password<span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <span class="input-icon">🔒</span>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                                <!-- Eye (hidden by default) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon">
+                            <path d="M1 10s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/>
+                            <circle cx="10" cy="10" r="3"/>
+                        </svg>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError">
+                        <span>⚠</span>
+                        <span class="error-text"></span>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <div class="checkbox-wrapper">
+                        <input 
+                            type="checkbox" 
+                            id="rememberMe" 
+                            name="rememberMe" 
+                            class="checkbox-input"
+                        >
+                        <label for="rememberMe" class="checkbox-label">Remember me</label>
+                    </div>
+                    <a href="#" class="link" id="forgotPassword">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-text">Sign In</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="register.html" id="switchToRegister">Sign up</a>
+            </div>
+        </div>
+        </div>
+    </div>
+
+<!-- RIGHT SIDE -->
+<div class="auth-right">
+    <div class="image-box">
+        <img src="images/hero-image.png" alt="Dashboard preview">
+    </div>
+</div>
+
+
+    <script>
+        // ============================================
+        // FORM VALIDATION & AUTHENTICATION
+        // ============================================
+
+        class AuthValidator {
+            constructor() {
+                this.form = document.getElementById('loginForm');
+                this.emailInput = document.getElementById('email');
+                this.passwordInput = document.getElementById('password');
+                this.submitBtn = document.getElementById('submitBtn');
+                this.alertError = document.getElementById('alertError');
+                this.alertSuccess = document.getElementById('alertSuccess');
+                
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupPasswordToggle();
+                this.setupSocialLogins();
+            }
+
+            setupEventListeners() {
+                // Form submission
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSubmit();
+                });
+
+                // Real-time validation
+                this.emailInput.addEventListener('blur', () => this.validateEmail());
+                this.emailInput.addEventListener('input', () => this.clearError('email'));
+                
+                this.passwordInput.addEventListener('blur', () => this.validatePassword());
+                this.passwordInput.addEventListener('input', () => this.clearError('password'));
+            }
+
+            setupPasswordToggle() {
+                const toggleBtn = document.getElementById('togglePassword');
+                const eyeIcon = toggleBtn.querySelector('svg');
+                toggleBtn.addEventListener('click', () => {
+                    const type = this.passwordInput.type === 'password' ? 'text' : 'password';
+                    this.passwordInput.type = type;
+                    
+        if(type === 'password') {
+            // Show normal eye
+            eyeIcon.innerHTML = `
+                <path d="M1 10s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/>
+                <circle cx="10" cy="10" r="3"/>
+            `;
+        } else {
+            // Show eye with slash
+            eyeIcon.innerHTML = `
+                <path d="M1 1l18 18"/> <!-- slash -->
+                <path d="M1 10s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/>
+                <circle cx="10" cy="10" r="3"/>
+            `;
+        }
+                });
+            }
+
+            setupSocialLogins() {
+                document.getElementById('googleLogin').addEventListener('click', () => {
+                    this.showAlert('success', 'Google login is coming soon!');
+                    console.log('Google OAuth integration point');
+                });
+
+                document.getElementById('facebooktLogin').addEventListener('click', () => {
+                    this.showAlert('success', 'Facebook login is coming soon!');
+                    console.log('Microsoft OAuth integration point');
+                });
+            }
+
+            validateEmail() {
+                const email = this.emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!email) {
+                    this.showError('email', 'Email address is required');
+                    return false;
+                }
+
+                if (!emailRegex.test(email)) {
+                    this.showError('email', 'Please enter a valid email address');
+                    return false;
+                }
+
+                this.showSuccess('email');
+                return true;
+            }
+
+            validatePassword() {
+                const password = this.passwordInput.value;
+
+                if (!password) {
+                    this.showError('password', 'Password is required');
+                    return false;
+                }
+
+                if (password.length < 8) {
+                    this.showError('password', 'Password must be at least 8 characters');
+                    return false;
+                }
+
+                this.showSuccess('password');
+                return true;
+            }
+
+            showError(field, message) {
+                const input = document.getElementById(field);
+                const errorDiv = document.getElementById(`${field}Error`);
+                
+                input.classList.add('error');
+                input.classList.remove('success');
+                errorDiv.querySelector('.error-text').textContent = message;
+                errorDiv.classList.add('show');
+            }
+
+            clearError(field) {
+                const input = document.getElementById(field);
+                const errorDiv = document.getElementById(`${field}Error`);
+                
+                input.classList.remove('error');
+                errorDiv.classList.remove('show');
+            }
+
+            showSuccess(field) {
+                const input = document.getElementById(field);
+                input.classList.remove('error');
+                input.classList.add('success');
+                this.clearError(field);
+            }
+
+            showAlert(type, message) {
+                const alert = type === 'error' ? this.alertError : this.alertSuccess;
+                const textElement = document.getElementById(type === 'error' ? 'errorText' : 'successText');
+                
+                textElement.textContent = message;
+                alert.classList.add('show');
+
+                setTimeout(() => {
+                    alert.classList.remove('show');
+                }, 5000);
+            }
+
+            async handleSubmit() {
+                // Clear previous alerts
+                this.alertError.classList.remove('show');
+                this.alertSuccess.classList.remove('show');
+
+                // Validate all fields
+                const emailValid = this.validateEmail();
+                const passwordValid = this.validatePassword();
+
+                if (!emailValid || !passwordValid) {
+                    this.showAlert('error', 'Please fix the errors above');
+                    return;
+                }
+
+                // Show loading state
+                this.submitBtn.classList.add('btn-loading');
+                this.submitBtn.disabled = true;
+
+                try {
+                    // Simulate API call
+                    await this.authenticateUser({
+                        email: this.emailInput.value.trim(),
+                        password: this.passwordInput.value,
+                        rememberMe: document.getElementById('rememberMe').checked
+                    });
+                } catch (error) {
+                    this.showAlert('error', error.message);
+                } finally {
+                    this.submitBtn.classList.remove('btn-loading');
+                    this.submitBtn.disabled = false;
+                }
+            }
+
+async authenticateUser(credentials) {
+    // Simulate API call delay
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    console.log('Authentication attempt:', {
+        email: credentials.email,
+        rememberMe: credentials.rememberMe,
+        timestamp: new Date().toISOString()
+    });
+
+    if (credentials.email && credentials.password) {
+        // ===========================
+        // 1️⃣ Retrieve stored role
+        // ===========================
+        // Check sessionStorage first (current tab), then localStorage
+        let storedRoles = sessionStorage.getItem('userRoles') || localStorage.getItem('userRoles');
+
+        // Fallback to ["owner"] if nothing is found
+        let roles;
+        if (storedRoles) {
+            try {
+                roles = JSON.parse(storedRoles);
+            } catch {
+                roles = ["owner"];
+            }
+        } else {
+            roles = ["owner"];
+        }
+
+        console.log('Logged in roles:', roles); // ✅ Will always show correct role
+
+        // ===========================
+        // 2️⃣ Decide storage based on rememberMe
+        // ===========================
+        const storage = credentials.rememberMe ? localStorage : sessionStorage;
+
+        storage.setItem('authToken', 'demo-token-' + Date.now());
+        storage.setItem('userEmail', credentials.email);
+        storage.setItem('userRoles', JSON.stringify(roles));
+
+        // ===========================
+        // 3️⃣ Show success & redirect
+        // ===========================
+        this.showAlert('success', 'Login successful! Redirecting...');
+
+        setTimeout(() => {
+            window.location.href = 'dashboard.html';
+        }, 1500);
+    } else {
+        throw new Error('Invalid credentials');
+    }
+}
+
+}
+    
+        // Initialize validator when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new AuthValidator();
+
+            // Forgot password handler
+            document.getElementById('forgotPassword').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Password reset functionality would be implemented here.\n\nIn production, this would:\n1. Show a modal/form for email input\n2. Send reset email via API\n3. Provide confirmation message');
+            });
+        });
+
+        // Check if user is already logged in
+        const authToken = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+        if (authToken) {
+            console.log('User already authenticated, redirecting...');
+            // Uncomment to auto-redirect logged-in users
+            // window.location.href = 'onepoint-ims-animated.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnePoint IMS - Professional Inventory Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/onepoint-ims.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">1</div>
+                <span>OnePoint IMS</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li class="nav-cta">
+                    <a href="login.html" class="btn btn-secondary">Sign In</a>
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                </li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    ✓ Trusted by 10,000+ businesses worldwide
+                </div>
+                <h1 class="hero-title">
+                    Professional Inventory Management <span class="highlight">Made Simple</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Streamline your inventory operations with OnePoint IMS. Real-time tracking, intelligent alerts, and powerful analytics to help your business grow efficiently.
+                </p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn btn-primary btn-large">Start Free Trial</a>
+                    <a href="login.html" class="btn btn-secondary btn-large">Schedule Demo</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">System Uptime</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10,000+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.9/5</div>
+                        <div class="stat-label">Customer Rating</div>
+                    </div>
+                </div>
+            </div>
+<div class="hero-image">
+    <img 
+        src="images/hero-image.png" 
+        alt="OnePoint Inventory Dashboard"
+        class="hero-dashboard-img"
+    >
+</div>
+
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <p class="trust-text scroll-reveal">Trusted by leading companies</p>
+            <div class="trust-logos">
+                <div class="trust-logo">TechCorp</div>
+                <div class="trust-logo">GlobalSupply</div>
+                <div class="trust-logo">RetailPro</div>
+                <div class="trust-logo">Warehouse Inc</div>
+                <div class="trust-logo">LogiTrack</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Everything You Need to Manage Inventory</h2>
+                <p class="section-subtitle">
+                    Comprehensive tools designed to optimize your inventory operations and drive business growth
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card scroll-reveal stagger-1">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Real-Time Tracking</h3>
+                    <p class="feature-description">
+                        Monitor inventory levels across all locations in real-time. Get instant updates on stock movements and never miss critical changes.
+                    </p>
+                </div>
+                <div class="feature-card scroll-reveal stagger-2">
+                    <div class="feature-icon">🔔</div>
+                    <h3 class="feature-title">Smart Alerts</h3>
+                    <p class="feature-description">
+                        Receive automated notifications for low stock, reorder points, and expiring items. Stay proactive and prevent stockouts.
+                    </p>
+                </div>
+                <div class="feature-card scroll-reveal stagger-3">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">Advanced Analytics</h3>
+                    <p class="feature-description">
+                        Gain actionable insights with powerful reporting tools. Forecast demand, optimize stock levels, and make data-driven decisions.
+                    </p>
+                </div>
+                <div class="feature-card scroll-reveal stagger-4">
+                    <div class="feature-icon">🏢</div>
+                    <h3 class="feature-title">Multi-Location</h3>
+                    <p class="feature-description">
+                        Manage inventory across multiple warehouses, stores, or locations from a single centralized platform with ease.
+                    </p>
+                </div>
+                <div class="feature-card scroll-reveal stagger-5">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Mobile Access</h3>
+                    <p class="feature-description">
+                        Access your inventory data anywhere, anytime. Fully responsive design works seamlessly on all devices and platforms.
+                    </p>
+                </div>
+                <div class="feature-card scroll-reveal stagger-6">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Enterprise Security</h3>
+                    <p class="feature-description">
+                        Bank-level security with role-based access control. Your data is encrypted, backed up, and protected 24/7.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-alt" id="how-it-works">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">How It Works</span>
+                <h2 class="section-title">Get Started in Three Simple Steps</h2>
+                <p class="section-subtitle">
+                    Our streamlined process helps you set up and start managing inventory in minutes
+                </p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card scroll-reveal-scale stagger-1">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Sign Up & Import</h3>
+                    <p class="step-description">
+                        Create your account and easily import your existing inventory data using our CSV import tool or manual entry.
+                    </p>
+                </div>
+                <div class="step-card scroll-reveal-scale stagger-2">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Configure Settings</h3>
+                    <p class="step-description">
+                        Set up reorder points, configure alerts, and customize your dashboard to match your business workflow.
+                    </p>
+                </div>
+                <div class="step-card scroll-reveal-scale stagger-3">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Track & Optimize</h3>
+                    <p class="step-description">
+                        Start tracking inventory in real-time and use analytics to optimize operations and reduce costs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">Pricing</span>
+                <h2 class="section-title">Simple, Transparent Pricing</h2>
+                <p class="section-subtitle">
+                    Choose the plan that fits your business needs. All plans include 14-day free trial.
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card scroll-reveal-left">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="plan-price">$29<span>/month</span></div>
+                    <p class="plan-period">Perfect for small businesses</p>
+                    <ul class="plan-features">
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Up to 500 products</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>1 location</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Basic reporting</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Email support</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Mobile app access</span>
+                        </li>
+                    </ul>
+                    <a href="register.html" class="btn btn-secondary" style="width: 100%;">Get Started</a>
+                </div>
+                <div class="pricing-card featured scroll-reveal-scale">
+                    <h3 class="plan-name">Professional</h3>
+                    <div class="plan-price">$79<span>/month</span></div>
+                    <p class="plan-period">For growing businesses</p>
+                    <ul class="plan-features">
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Unlimited products</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Up to 5 locations</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Advanced analytics</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>API access</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Custom integrations</span>
+                        </li>
+                    </ul>
+                    <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                </div>
+                <div class="pricing-card scroll-reveal-right">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="plan-price">Custom</div>
+                    <p class="plan-period">For large organizations</p>
+                    <ul class="plan-features">
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Unlimited everything</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Unlimited locations</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>White-label solution</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Dedicated support</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>Custom development</span>
+                        </li>
+                        <li class="plan-feature">
+                            <span class="feature-check">✓</span>
+                            <span>SLA guarantee</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section-alt" id="testimonials">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">Testimonials</span>
+                <h2 class="section-title">Loved by Businesses Worldwide</h2>
+                <p class="section-subtitle">
+                    See what our customers have to say about their experience with OnePoint IMS
+                </p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card scroll-reveal stagger-1">
+                    <div class="rating">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testimonial-content">
+                        "OnePoint IMS has completely transformed our inventory management. The real-time tracking and automated alerts have saved us countless hours and prevented stockouts. Best investment we've made this year."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SJ</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Operations Manager, TechSupply Co.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card scroll-reveal stagger-2">
+                    <div class="rating">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testimonial-content">
+                        "The analytics dashboard is incredibly powerful. We can now forecast demand with precision and optimize our stock levels. Our carrying costs have dropped by 30% since implementing OnePoint."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>CFO, RetailPro Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card scroll-reveal stagger-3">
+                    <div class="rating">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testimonial-content">
+                        "Outstanding inventory management system. The multi-location support is seamless, and the mobile app allows us to manage everything on the go. Customer support is also top-notch!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ED</div>
+                        <div class="author-info">
+                            <h4>Emma Davis</h4>
+                            <p>CEO, GlobalWarehouse Ltd.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section scroll-reveal-scale">
+                <h2 class="cta-title">Ready to Optimize Your Inventory?</h2>
+                <p class="cta-subtitle">
+                    Join thousands of businesses using OnePoint IMS to streamline operations and boost efficiency. Start your free 14-day trial today—no credit card required.
+                </p>
+                <div class="hero-buttons" style="justify-content: center;">
+                    <a href="register.html" class="btn btn-white btn-large">Start Free Trial</a>
+                    <a href="login.html" class="btn btn-outline-white btn-large">Schedule Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-icon">1</div>
+                    <span>OnePoint IMS</span>
+                </div>
+                <p class="footer-description">
+                    Professional inventory management system trusted by businesses worldwide. Streamline operations, reduce costs, and grow with confidence.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                    <a href="#" class="social-link" aria-label="Facebook">f</a>
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul class="footer-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Changelog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press Kit</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Video Tutorials</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">System Status</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OnePoint IMS. All rights reserved.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+    <script>
+        // Page loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('pageLoader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 500);
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    mobileToggle.textContent = '☰';
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with scroll-reveal classes
+        document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const navbarHeight = navbar.offsetHeight;
+                        const targetPosition = target.offsetTop - navbarHeight - 20;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Loading animation for CTA buttons
+        document.querySelectorAll('.btn-primary, .btn-white').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Initialize
+        console.log('OnePoint IMS - Professional Landing Page with Animations Loaded');
+    </script>
+</body>
+</html>
